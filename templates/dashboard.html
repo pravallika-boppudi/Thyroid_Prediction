@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard |  Thyroid Disease Prediction</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f0f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #0078d7; /* Rich Official Blue */
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .navbar h1 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background-color: #005fa3;
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #004b84;
+        }
+
+        /* Container */
+        .container {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            padding: 50px;
+            width: 65%;
+            margin: 80px auto;
+            text-align: center;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .container:hover {
+            transform: translateY(-3px);
+        }
+
+        h2 {
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            color: #0078d7;
+            margin-top: 0;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons */
+        button {
+            background: linear-gradient(45deg, #0078d7, #005fa3);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #005fa3, #004b84);
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: linear-gradient(45deg, #dc3545, #b52b38);
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(45deg, #b52b38, #921f2d);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Message */
+        .message {
+            margin-top: 20px;
+            color: green;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <h1> Thyroid Disease Prediction</h1>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h2>👋 Welcome</h2>
+        <h3>🧠 Intelligent Thyroid Disease Prediction System</h3>
+     <p>
+    Analyze patient health data using advanced machine learning models to accurately predict thyroid disorders.
+    </p>
+
+
+        <a href="{% url 'DatasetView' %}">
+            <button>🔍 DatasetView</button>
+        </a>
+
+        <a href="{% url 'training_part' %}">
+            <button>🔍 training</button>
+        </a>
+
+        <a href="{% url 'home' %}">
+            <button>🔍 Start Prediction</button>
+        </a>
+
+        <br><br>
+        <a href="{% url 'logout' %}">
+            <button class="logout-btn">🚪 Logout</button>
+        </a>
+
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

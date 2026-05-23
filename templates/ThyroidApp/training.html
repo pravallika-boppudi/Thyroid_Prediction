@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Thyroid Model Training</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 { color: #2b3a67; }
+        .metrics {
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 60%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        img {
+            max-width: 600px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Thyroid Disease Model Training Results</h1>
+
+    <div class="metrics">
+        <h3>Accuracy Scores</h3>
+        <p><strong>Training Accuracy:</strong> {{ train_acc }}%</p>
+        <p><strong>Testing Accuracy:</strong> {{ test_acc }}%</p>
+    </div>
+
+    <div class="metrics">
+        <h3>Confusion Matrix</h3>
+        <img src="data:image/png;base64,{{ confusion_plot }}" alt="Confusion Matrix">
+    </div>
+
+    <div class="metrics">
+        <h3>Top 10 Feature Importances</h3>
+        <img src="data:image/png;base64,{{ importance_plot }}" alt="Feature Importances">
+    </div>
+
+</body>
+</html>
